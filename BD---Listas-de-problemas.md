@@ -25,6 +25,3 @@ El funcionamento es el siguiente:
 * **get**(nombre\_archivo) -> _str_: Obtiene el contenido (tex) del problema
 
 * **rand**(dificultad="", campo="") -> _tuple_: Lo mismo que _search(...)_, pero de la lista devuelta escoge uno aleatoriamente y devuelve una tuple con el nombre del archivo y su contenido
-
-## EJEMPLOS
-(Por hacer)
