@@ -18,7 +18,17 @@ Antes de hacer nada, esta era la estructura de mi carpeta de pruebas:
 
 Este sería el código:
 
-![](https://i.imgur.com/8xwTlHm.png)
+[//]: #(![](https://i.imgur.com/8xwTlHm.png))
+```python
+import bd
+
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+
+if __name__ == "__main__":
+    main()
+```
 
 La estructura de mi carpeta después de ejecutar el codigo de arriba (importante utilizar python 3.x):
 
@@ -33,14 +43,25 @@ De esta forma había quedado la estructura de mi carpeta:
 
 Este sería el código:
 
-![](https://i.imgur.com/eA94Ss4.png)
+[//]: #(![](https://i.imgur.com/eA94Ss4.png))
+```python
+import bd
+
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    test.rm_bd() # Eliminamos la base de datos 
+
+if __name__ == "__main__":
+    main()
+```
 
 La carpeta después de llamar a la función:
 
 ![](https://i.imgur.com/wfBI9NS.png)
 
 
-*IMPORTANTE*: En caso de borrar la base de datos, nuestro objeto, en este caso `test` queda inutilizable salvo que le asignes una nueva instancia de la clase BD.
+**IMPORTANTE**: En caso de borrar la base de datos, nuestro objeto, en este caso `test` queda inutilizable salvo que le asignes una nueva instancia de la clase BD.
 
 Funciones
 ---
@@ -76,7 +97,18 @@ De esta forma había quedado la estructura de mi base de datos (/bd_ejemplo):
 
 Este sería el código:
 
-![](https://i.imgur.com/D9DrL9A.png)
+[//]:#(![](https://i.imgur.com/D9DrL9A.png))
+```python
+import bd
+
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    test.add(5,"geometria","Enunciado ejemplo 1") # Agregamos el problema de geometria con el enunciado 'Enunciado ejemplo 1' de dificultad 5  
+
+if __name__ == "__main__":
+    main()
+```
 
 La estructura de la base de datos después:
 
@@ -96,8 +128,16 @@ Este era el contenido del problema:
 
 Este sería el código:
 
-![](https://i.imgur.com/IjezJqb.png)
+[//]:#(![](https://i.imgur.com/IjezJqb.png))
+```python
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    test.edit("5geometria0","Ahora el problema es mas complejo") # Hemos cambiado el enunciado del problema '5geometria0'
 
+if __name__ == "__main__":
+    main()
+```
 El contenido del problema después:
 
 ![](https://i.imgur.com/3thROGk.png)
@@ -116,7 +156,16 @@ De esta forma había quedado la estructura de mi base de datos:
 
 Este sería el código:
 
-![](https://i.imgur.com/AeYSwsA.png)
+[//]:#(![](https://i.imgur.com/AeYSwsA.png))
+```python
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    test.move("5geometria0",6,"combinatoria") # Cambiamos el nombre del problema de geometria con dificultad 5 e id 0 a '6combinatoria0'
+
+if __name__ == "__main__":
+    main()
+```
 
 La estructura de la base de datos después:
 
@@ -134,11 +183,21 @@ Los parámetros a utilizar en este caso serían:
 
 De esta forma había quedado la estructura de mi base de datos:
 
-![](https://i.imgur.com/4llffEW.png)
+![](https://i.imgur.com/hQA0Qp6.png)
 
 Este sería el código:
 
-![](https://i.imgur.com/U6swpvE.png)
+[//]:#(![](https://i.imgur.com/U6swpvE.png))
+```python
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    test.rm("6combinatoria0") # Borramos el problema '6combinatoria0'
+
+if __name__ == "__main__":
+    main()
+```
+
 La estructura de la base de datos después:
 
 ![](https://i.imgur.com/5trW5fM.png)
@@ -159,7 +218,16 @@ Los parámetros a utilizar en este caso serían:
 
 Este sería el código:
 
-![](https://i.imgur.com/04cMO9k.png)
+[//]:#(![](https://i.imgur.com/04cMO9k.png))
+```python
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    print(test.search(6,"combinatoria")) # Devuelve el nombre sin extension de todos los problemas que coincidan con los criterios
+
+if __name__ == "__main__":
+    main()
+```
 
 Esta es la lista que devuelve la función:
 
@@ -175,7 +243,16 @@ Los parámetros a utilizar en este caso serían:
 
 Este sería el código:
 
-![](https://i.imgur.com/ywSfwXX.png)
+[//]:#(![](https://i.imgur.com/ywSfwXX.png))
+```python
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    print(test.get("6combinatoria0")) # Devuelve el enunciado del problema
+
+if __name__ == "__main__":
+    main()
+```
 
 Este es el str que devuelve la función:
 
@@ -187,7 +264,7 @@ Este es el str que devuelve la función:
 Ahora queremos seleccionar un problema aleatoriamente. Para ello llamamos a `rand()`. Los parametros son iguales que los de la función `search()`, es más, se hace una llamada interna a esta función.
 
 Los parámetros a utilizar en este caso serían:
-`campo = "combinatoria"`
+`dificultad = 6` `campo = "combinatoria"`
 
 He creado otros 3 problemas de ejemplo para ver como funciona:
 
@@ -195,7 +272,16 @@ He creado otros 3 problemas de ejemplo para ver como funciona:
 
 Este sería el código:
 
-![](https://i.imgur.com/Z5VIPXd.png)
+[//]:#(![](https://i.imgur.com/Z5VIPXd.png))
+```python
+def main():
+    # Instanciamos la clase BD pasando el nombre de la carpeta la cual vamos a usar de base de datos
+    test = bd.BD("bd_ejemplo")
+    print(test.rand(6,"combinatoria")) # Obtenemos un problema aleatorio que cumpla con el criterio
+
+if __name__ == "__main__":
+    main()
+```
 
 Después de llamar a la función 4 veces, estos son los resultados:
 
