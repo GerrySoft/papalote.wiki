@@ -1,5 +1,3 @@
-# Papalote Wiki!
-
 Hola, este bot usa *discord.py* para almacenar problemas, hacer que salga el *problema del día*, automatizar reacciones, y más cosas. Esta no es la primera versión, se hizo una reforma para que fuera más escalable y fácil de mantener. La estructura de archivos es la siguiente:
 ```python
 bot.py
